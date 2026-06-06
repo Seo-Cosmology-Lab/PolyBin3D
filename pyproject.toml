@@ -3,7 +3,7 @@ requires = [
     "setuptools", 
     "wheel", 
     "cython",
-    "numpy < 2.0.0", # Avoid numpy 2.0.0 for now for type errors in Cython
+    "numpy>=2.0.0rc1",
 ]
 build-backend = "setuptools.build_meta"
 
