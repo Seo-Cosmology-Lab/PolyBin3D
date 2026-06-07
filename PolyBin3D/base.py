@@ -244,7 +244,7 @@ class PolyBin3D():
         self.n_FFTs_forward += 1
         
         if self.backend=='fftw':
-            assert type(_input_rmap[0,0,0])==np.float64
+            assert np.issubdtype(np.asarray(_input_rmap).dtype, np.floating)
             # Load-in grid
             np.copyto(self.fftw_in, _input_rmap)
             # Perform FFT
@@ -253,7 +253,7 @@ class PolyBin3D():
             return self.fftw_out.copy()
         
         elif self.backend=='mkl':
-            assert type(_input_rmap[0,0,0])==np.float64
+            assert np.issubdtype(np.asarray(_input_rmap).dtype, np.floating)
             if self.real_fft:
                 return self.mkl_fft.rfftn(_input_rmap, axes=(0,1,2))        
             else:
@@ -270,7 +270,7 @@ class PolyBin3D():
         self.n_FFTs_reverse += 1
         
         if self.backend=='fftw':
-            assert type(_input_kmap[0,0,0])==np.complex128
+            assert np.issubdtype(np.asarray(_input_kmap).dtype, np.complexfloating)
             # Load-in grid
             np.copyto(self.fftw_out, _input_kmap)
             # Perform FFT
@@ -282,7 +282,7 @@ class PolyBin3D():
                 return np.asarray(self.fftw_in.copy().real, order='C')
             
         elif self.backend=='mkl':
-            assert type(_input_kmap[0,0,0])==np.complex128
+            assert np.issubdtype(np.asarray(_input_kmap).dtype, np.complexfloating)
             if self.real_fft:
                 return self.mkl_fft.irfftn(_input_kmap, axes=(0,1,2))
             else:

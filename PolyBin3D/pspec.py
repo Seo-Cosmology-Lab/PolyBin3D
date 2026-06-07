@@ -1129,13 +1129,13 @@ class PSpec():
 
         # Check input data type and convert to float64 if necessary
         if not self.base.backend=='jax':
-            assert type(data[0,0,0]) in [np.float32, np.float64], "Data must be of type float32 or float64!"
-            if cross_spec: assert type(data2[0,0,0]) in [np.float32, np.float64], "Data2 must be of type float32 or float64!"
+            assert np.issubdtype(data.dtype, np.floating), "Data must be of type float32 or float64!"
+            if cross_spec: assert np.issubdtype(data2.dtype, np.floating), "Data2 must be of type float32 or float64!"
                 
-        if type(data[0,0,0])==np.float32: 
+        if data.dtype == np.float32: 
             data = np.asarray(data, order='C', dtype=np.float64)
         if cross_spec:
-            if type(data2[0,0,0])==np.float32: 
+            if data2.dtype == np.float32: 
                 data2 = np.asarray(data2, order='C', dtype=np.float64)
 
         # Apply filtering and transform to Fourier-space, optionally removing the pixel window function
@@ -1242,9 +1242,9 @@ class PSpec():
         
         # Check input data type and convert to float64 if necessary
         if not self.base.backend=='jax':
-            assert type(data[0,0,0]) in [np.float32, np.float64], "Data must be of type float32 or float64!"
+            assert np.issubdtype(data.dtype, np.floating), "Data must be of type float32 or float64!"
                 
-        if type(data[0,0,0])==np.float32: 
+        if data.dtype == np.float32: 
             data = np.asarray(data, order='C', dtype=np.float64)
         
         # Apply filtering and transform to Fourier-space, optionally removing the pixel window function
