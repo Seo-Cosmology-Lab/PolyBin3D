@@ -57,9 +57,9 @@ cdef class IntegrationUtils:
         # Iterate over k grid  
         for ibin in prange(nbin, schedule='static', num_threads=self.nthreads, nogil=True):
             tmp = 0.
-            for ik1 in xrange(self.nk1):
-                for ik2 in xrange(self.nk2):
-                    for ik3 in xrange(self.nk3):
+            for ik1 in range(self.nk1):
+                for ik2 in range(self.nk2):
+                    for ik3 in range(self.nk3):
                         if (self.modk[ik1,ik2,ik3]>=k_edges[ibin]) and (self.modk[ik1,ik2,ik3]<k_edges[ibin+1]):
                             # Define Legendre polynomial
                             if l!=0:
@@ -86,9 +86,9 @@ cdef class IntegrationUtils:
         # Iterate over k grid  
         for ibin in prange(nbin, schedule='static', num_threads=self.nthreads, nogil=True):
             tmp = 0.
-            for ik1 in xrange(self.nk1):
-                for ik2 in xrange(self.nk2):
-                    for ik3 in xrange(self.nk3):
+            for ik1 in range(self.nk1):
+                for ik2 in range(self.nk2):
+                    for ik3 in range(self.nk3):
                         if (self.modk[ik1,ik2,ik3]>=k_edges[ibin]) and (self.modk[ik1,ik2,ik3]<k_edges[ibin+1]):
                             # Define Legendre polynomial
                             if l!=0:
@@ -116,9 +116,9 @@ cdef class IntegrationUtils:
         with nogil:
             for il in prange(Nl, schedule='static', num_threads=self.nthreads):
                 tmp = 0.
-                for ik1 in xrange(self.nk1):
-                    for ik2 in xrange(self.nk2):
-                        for ik3 in xrange(self.nk3):
+                for ik1 in range(self.nk1):
+                    for ik2 in range(self.nk2):
+                        for ik3 in range(self.nk3):
                             # Compute Legendre polynomial
                             if l1==0 and l2==0:
                                 leg = 1
@@ -145,9 +145,9 @@ cdef class IntegrationUtils:
         # Iterate over k grid  
         for ibin in prange(nbin, schedule='static', num_threads=self.nthreads, nogil=True):
             tmp = 0.
-            for ik1 in xrange(self.nk1):
-                for ik2 in xrange(self.nk2):
-                    for ik3 in xrange(self.nk3):
+            for ik1 in range(self.nk1):
+                for ik2 in range(self.nk2):
+                    for ik3 in range(self.nk3):
                         if (self.modk[ik1,ik2,ik3]>=k_edges[ibin]) and (self.modk[ik1,ik2,ik3]<k_edges[ibin+1]):
                             if self.real_fft:
                                 tmp = tmp + self.degk[ik1,ik2,ik3]*creal(coeff[ibin]*spec1[ik1,ik2,ik3]*spec2[ik1,ik2,ik3].conjugate())
@@ -167,9 +167,9 @@ cdef class IntegrationUtils:
 
         for i_out in prange(n_out, schedule='static', num_threads=self.nthreads, nogil=True):
             tmp = 0
-            for ik1 in xrange(self.nk1):
-                for ik2 in xrange(self.nk2):
-                    for ik3 in xrange(self.nk3):
+            for ik1 in range(self.nk1):
+                for ik2 in range(self.nk2):
+                    for ik3 in range(self.nk3):
                         if (self.modk[ik1,ik2,ik3]>=kmin) and (self.modk[ik1,ik2,ik3]<kmax):
                             if self.real_fft:
                                 tmp = tmp + self.degk[ik1,ik2,ik3]*creal(input_map[ik1,ik2,ik3].conjugate()*input_array[i_out,ik1,ik2,ik3])
@@ -219,8 +219,8 @@ cdef class MapUtils:
         assert self.nk3==map2.shape[2]
 
         for ik1 in prange(self.nk1, schedule='static', num_threads=self.nthreads, nogil=True):
-            for ik2 in xrange(self.nk2):
-                for ik3 in xrange(self.nk3):
+            for ik2 in range(self.nk2):
+                for ik3 in range(self.nk3):
                     out[ik1,ik2,ik3] = map1[ik1,ik2,ik3]*map2[ik1,ik2,ik3]
         return out
 
@@ -236,8 +236,8 @@ cdef class MapUtils:
         assert self.nk3==map2.shape[2]
 
         for ik1 in prange(self.nk1, schedule='static', num_threads=self.nthreads, nogil=True):
-            for ik2 in xrange(self.nk2):
-                for ik3 in xrange(self.nk3):
+            for ik2 in range(self.nk2):
+                for ik3 in range(self.nk3):
                     if map2[ik1,ik2,ik3]!=0:
                         out[ik1,ik2,ik3] = map1[ik1,ik2,ik3]/map2[ik1,ik2,ik3]
         return out
@@ -254,8 +254,8 @@ cdef class MapUtils:
         assert self.nx3==map2.shape[2]
         
         for ix1 in prange(self.nx1, schedule='static', num_threads=self.nthreads, nogil=True):
-            for ix2 in xrange(self.nx2):
-                for ix3 in xrange(self.nx3):
+            for ix2 in range(self.nx2):
+                for ix3 in range(self.nx3):
                     out[ix1,ix2,ix3] = map1[ix1,ix2,ix3]*map2[ix1,ix2,ix3]
         return out
     
@@ -271,8 +271,8 @@ cdef class MapUtils:
         assert self.nx3==map2.shape[2]
         
         for ix1 in prange(self.nx1, schedule='static', num_threads=self.nthreads, nogil=True):
-            for ix2 in xrange(self.nx2):
-                for ix3 in xrange(self.nx3):
+            for ix2 in range(self.nx2):
+                for ix3 in range(self.nx3):
                     if map2[ix1,ix2,ix3]!=0:
                         out[ix1,ix2,ix3] = map1[ix1,ix2,ix3]/map2[ix1,ix2,ix3]
         return out
@@ -287,8 +287,8 @@ cdef class MapUtils:
         cdef np.ndarray[np.complex128_t,ndim=3] out = np.zeros((self.nk1,self.nk2,self.nk3),dtype=np.complex128)
 
         for ik1 in prange(self.nk1, schedule='static', num_threads=self.nthreads, nogil=True):
-            for ik2 in xrange(self.nk2):
-                for ik3 in xrange(self.nk3):
+            for ik2 in range(self.nk2):
+                for ik3 in range(self.nk3):
                     if (self.modk[ik1,ik2,ik3]>=kmin) and (self.modk[ik1,ik2,ik3]<kmax):
                         # Compute legendre polynomial
                         if l==0:
@@ -308,8 +308,8 @@ cdef class MapUtils:
         cdef np.ndarray[np.complex128_t,ndim=3] out = np.zeros((self.nk1,self.nk2,self.nk3),dtype=np.complex128)
 
         for ik1 in prange(self.nk1, schedule='static', num_threads=self.nthreads, nogil=True):
-            for ik2 in xrange(self.nk2):
-                for ik3 in xrange(self.nk3):
+            for ik2 in range(self.nk2):
+                for ik3 in range(self.nk3):
                     if (self.modk[ik1,ik2,ik3]>=kmin) and (self.modk[ik1,ik2,ik3]<kmax):
                         # Compute legendre polynomial
                         if l1==0 and l2==0:
@@ -331,8 +331,8 @@ cdef class MapUtils:
         assert self.nk3==map2.shape[2]
 
         for ik1 in prange(self.nk1, schedule='static', num_threads=self.nthreads, nogil=True):
-            for ik2 in xrange(self.nk2):
-                for ik3 in xrange(self.nk3):
+            for ik2 in range(self.nk2):
+                for ik3 in range(self.nk3):
                     if (self.modk[ik1,ik2,ik3]>=kmin) and (self.modk[ik1,ik2,ik3]<kmax):
                         out[ik1,ik2,ik3] = map1[ik1,ik2,ik3]*map2[ik1,ik2,ik3]
         return out
@@ -346,8 +346,8 @@ cdef class MapUtils:
         cdef double out=0
 
         for ix1 in prange(self.nx1, schedule='static', num_threads=self.nthreads, nogil=True):
-            for ix2 in xrange(self.nx2):
-                for ix3 in xrange(self.nx3):
+            for ix2 in range(self.nx2):
+                for ix3 in range(self.nx3):
                     out += map1[ix1,ix2,ix3]*map2[ix1,ix2,ix3]
         return out
 
@@ -360,8 +360,8 @@ cdef class MapUtils:
         cdef double out=0
 
         for ix1 in prange(self.nx1, schedule='static', num_threads=self.nthreads, nogil=True):
-            for ix2 in xrange(self.nx2):
-                for ix3 in xrange(self.nx3):
+            for ix2 in range(self.nx2):
+                for ix3 in range(self.nx3):
                     out += map1[ix1,ix2,ix3]*map2[ix1,ix2,ix3]*map3[ix1,ix2,ix3]
         return out
 
@@ -377,8 +377,8 @@ cdef class MapUtils:
         assert self.nx3==map2.shape[2]
 
         for ix1 in prange(self.nx1, schedule='static', num_threads=self.nthreads, nogil=True):
-            for ix2 in xrange(self.nx2):
-                for ix3 in xrange(self.nx3):
+            for ix2 in range(self.nx2):
+                for ix3 in range(self.nx3):
                     out[ix1,ix2,ix3] = map1[ix1,ix2,ix3]*map2[ix1,ix2,ix3]-map3[ix1,ix2,ix3]*map4[ix1,ix2,ix3]
         return out
 
@@ -409,16 +409,16 @@ cpdef np.ndarray[np.float64_t,ndim=3] pointing_GIC(double[:,:,::1] map1, double[
     cdef double av_map=0, av_mask=0
     with nogil:
         for ix1 in prange(nx1, schedule='static', num_threads=nthreads):
-            for ix2 in xrange(nx2):
-                for ix3 in xrange(nx3):
+            for ix2 in range(nx2):
+                for ix3 in range(nx3):
                     av_map += map1[ix1,ix2,ix3]*mask_GIC[ix1,ix2,ix3]
                     av_mask += mask_GIC[ix1,ix2,ix3]
     av_map = av_map/av_mask
 
     with nogil:
         for ix1 in prange(nx1, schedule='static', num_threads=nthreads):
-            for ix2 in xrange(nx2):
-                for ix3 in xrange(nx3):
+            for ix2 in range(nx2):
+                for ix3 in range(nx3):
                     out[ix1,ix2,ix3] = mask[ix1,ix2,ix3]*(map1[ix1,ix2,ix3] - av_map)
     return out
 
@@ -432,16 +432,16 @@ cpdef np.ndarray[np.float64_t,ndim=3] pointing_GIC_transpose(double[:,:,::1] map
     cdef double av_map=0, av_mask=0
     with nogil:
         for ix1 in prange(nx1, schedule='static', num_threads=nthreads):
-            for ix2 in xrange(nx2):
-                for ix3 in xrange(nx3):
+            for ix2 in range(nx2):
+                for ix3 in range(nx3):
                     av_map += map1[ix1,ix2,ix3]*mask[ix1,ix2,ix3]
                     av_mask += mask_GIC[ix1,ix2,ix3]
     av_map = av_map/av_mask
 
     with nogil:
         for ix1 in prange(nx1, schedule='static', num_threads=nthreads):
-            for ix2 in xrange(nx2):
-                for ix3 in xrange(nx3):
+            for ix2 in range(nx2):
+                for ix3 in range(nx3):
                     out[ix1,ix2,ix3] = mask[ix1,ix2,ix3]*map1[ix1,ix2,ix3] - mask_GIC[ix1,ix2,ix3]*av_map
     return out
 
@@ -458,22 +458,22 @@ cpdef np.ndarray[np.float64_t,ndim=3] pointing_RIC(double[:,:,::1] map1, double[
     # Compute averages of data in each radial bin
     with nogil:
         for iz in prange(nz, schedule='static', num_threads=nthreads):
-            for ix1 in xrange(nx1):
-                for ix2 in xrange(nx2):
-                    for ix3 in xrange(nx3):
+            for ix1 in range(nx1):
+                for ix2 in range(nx2):
+                    for ix3 in range(nx3):
                         if (radial_grid[ix1,ix2,ix3]>=radial_edges[iz]) and (radial_grid[ix1,ix2,ix3]<radial_edges[iz+1]):
                             av_map[iz] += map1[ix1,ix2,ix3]*mask_GIC[ix1,ix2,ix3]
                             av_mask[iz] += mask_GIC[ix1,ix2,ix3]
     # Normalize
-    for iz in xrange(nz):
+    for iz in range(nz):
         av_map[iz] = av_map[iz]/av_mask[iz]
     
     # Combine to form pointing matrix
     with nogil:
         for ix1 in prange(nx1, schedule='static', num_threads=nthreads):
-            for ix2 in xrange(nx2):
-                for ix3 in xrange(nx3):
-                    for iz in xrange(nz):
+            for ix2 in range(nx2):
+                for ix3 in range(nx3):
+                    for iz in range(nz):
                         if (radial_grid[ix1,ix2,ix3]>=radial_edges[iz]) and (radial_grid[ix1,ix2,ix3]<radial_edges[iz+1]):
                             out[ix1,ix2,ix3] = mask[ix1,ix2,ix3]*(map1[ix1,ix2,ix3] - av_map[iz])
     return out
@@ -491,23 +491,23 @@ cpdef np.ndarray[np.float64_t,ndim=3] pointing_RIC_transpose(double[:,:,::1] map
     # Compute averages of data in each radial bin
     with nogil:
         for iz in prange(nz, schedule='static', num_threads=nthreads):
-            for ix1 in xrange(nx1):
-                for ix2 in xrange(nx2):
-                    for ix3 in xrange(nx3):
+            for ix1 in range(nx1):
+                for ix2 in range(nx2):
+                    for ix3 in range(nx3):
                         if (radial_grid[ix1,ix2,ix3]>=radial_edges[iz]) and (radial_grid[ix1,ix2,ix3]<radial_edges[iz+1]):
                             av_map[iz] += map1[ix1,ix2,ix3]*mask[ix1,ix2,ix3]
                             av_mask[iz] += mask_GIC[ix1,ix2,ix3]
     
     # Normalize
-    for iz in xrange(nz):
+    for iz in range(nz):
         av_map[iz] = av_map[iz]/av_mask[iz]
 
     # Combine to form pointing matrix
     with nogil:
         for ix1 in prange(nx1, schedule='static', num_threads=nthreads):
-            for ix2 in xrange(nx2):
-                for ix3 in xrange(nx3):
-                    for iz in xrange(nz):
+            for ix2 in range(nx2):
+                for ix3 in range(nx3):
+                    for iz in range(nz):
                         if (radial_grid[ix1,ix2,ix3]>=radial_edges[iz]) and (radial_grid[ix1,ix2,ix3]<radial_edges[iz+1]):
                             out[ix1,ix2,ix3] = mask[ix1,ix2,ix3]*map1[ix1,ix2,ix3] - mask_GIC[ix1,ix2,ix3]*av_map[iz]
     return out
@@ -527,8 +527,8 @@ cpdef dict compute_real_harmonics(double[:,:,:,::1] coordinates, int lmax, bint 
     
     # Define coordinates (with unit norm)
     for i1 in prange(n1, nogil=True, schedule='static', num_threads=nthreads):
-        for i2 in xrange(n2):
-            for i3 in xrange(n3):
+        for i2 in range(n2):
+            for i3 in range(n3):
                 norm = sqrt(coordinates[0, i1, i2, i3]**2 + coordinates[1, i1, i2, i3]**2 + coordinates[2, i1, i2, i3]**2)
 
                 # Safe divide
@@ -545,8 +545,8 @@ cpdef dict compute_real_harmonics(double[:,:,:,::1] coordinates, int lmax, bint 
     if odd_l and lmax >= 1:
         ylm1 = np.empty((3,n1,n2,n3),dtype=np.float64)
         for i1 in prange(n1, nogil=True, schedule='static', num_threads=nthreads):
-            for i2 in xrange(n2):
-                for i3 in xrange(n3):
+            for i2 in range(n2):
+                for i3 in range(n3):
                     xh = norm_coordinates[0,i1,i2,i3]
                     yh = norm_coordinates[1,i1,i2,i3]
                     zh = norm_coordinates[2,i1,i2,i3]
@@ -558,8 +558,8 @@ cpdef dict compute_real_harmonics(double[:,:,:,::1] coordinates, int lmax, bint 
     if lmax >= 2:
         ylm2 = np.empty((5, n1, n2, n3), dtype=np.float64)
         for i1 in prange(n1, nogil=True, schedule='static', num_threads=nthreads):
-            for i2 in xrange(n2):
-                for i3 in xrange(n3):
+            for i2 in range(n2):
+                for i3 in range(n3):
                     xh = norm_coordinates[0,i1,i2,i3]
                     yh = norm_coordinates[1,i1,i2,i3]
                     zh = norm_coordinates[2,i1,i2,i3]
@@ -573,8 +573,8 @@ cpdef dict compute_real_harmonics(double[:,:,:,::1] coordinates, int lmax, bint 
     if odd_l and lmax >= 3:
         ylm3 = np.empty((7, n1, n2, n3), dtype=np.float64)
         for i1 in prange(n1, nogil=True, schedule='static', num_threads=nthreads):
-                for i2 in xrange(n2):
-                    for i3 in xrange(n3):
+                for i2 in range(n2):
+                    for i3 in range(n3):
                         xh = norm_coordinates[0,i1,i2,i3]
                         yh = norm_coordinates[1,i1,i2,i3]
                         zh = norm_coordinates[2,i1,i2,i3]
@@ -590,8 +590,8 @@ cpdef dict compute_real_harmonics(double[:,:,:,::1] coordinates, int lmax, bint 
     if lmax >= 4:
         ylm4 = np.empty((9, n1, n2, n3), dtype=np.float64)
         for i1 in prange(n1, nogil=True, schedule='static', num_threads=nthreads):
-            for i2 in xrange(n2):
-                for i3 in xrange(n3):
+            for i2 in range(n2):
+                for i3 in range(n3):
                     xh = norm_coordinates[0,i1,i2,i3]
                     yh = norm_coordinates[1,i1,i2,i3]
                     zh = norm_coordinates[2,i1,i2,i3]
@@ -626,8 +626,8 @@ cpdef np.ndarray compute_single_ylm(double[:,:,::1] cx, double[:,:,::1] cy, doub
     cdef double[:,:,::1] out = output
 
     for i1 in prange(n1, nogil=True, schedule='static', num_threads=nthreads):
-        for i2 in xrange(n2):
-            for i3 in xrange(n3):
+        for i2 in range(n2):
+            for i3 in range(n3):
                 norm = sqrt(cx[i1,i2,i3]*cx[i1,i2,i3] + cy[i1,i2,i3]*cy[i1,i2,i3] + cz[i1,i2,i3]*cz[i1,i2,i3])
                 if norm == 0:
                     xh = 0.0
@@ -715,9 +715,9 @@ cpdef np.ndarray compute_single_ylm_1d(double[::1] cx, double[::1] cy, double[::
 
     for i1 in prange(n1, nogil=True, schedule='static', num_threads=nthreads):
         cx_i1 = cx[i1]
-        for i2 in xrange(n2):
+        for i2 in range(n2):
             cy_i2 = cy[i2]
-            for i3 in xrange(n3):
+            for i3 in range(n3):
                 cz_i3 = cz[i3]
                 norm = sqrt(cx_i1*cx_i1 + cy_i2*cy_i2 + cz_i3*cz_i3)
                 if norm == 0:
@@ -807,9 +807,9 @@ cpdef np.ndarray[np.float64_t,ndim=1] assemble_b3(double[:,:,:,:,::1] g_maps, lo
         
         # Sum over maps
         tmp = 0
-        for i1 in xrange(n1):
-            for i2 in xrange(n2):
-                for i3 in xrange(n3):
+        for i1 in range(n1):
+            for i2 in range(n2):
+                for i3 in range(n3):
                     tmp = tmp+g_maps[0][bin1][i1,i2,i3]*g_maps[0][bin2][i1,i2,i3]*g_maps[l//2][bin3][i1,i2,i3]
         out[index] = tmp
     
@@ -834,9 +834,9 @@ cpdef np.ndarray[np.float64_t,ndim=1] assemble_b3_asym(double[:,:,:,:,::1] g_map
         
         # Sum over maps
         tmp = 0
-        for i1 in xrange(n1):
-            for i2 in xrange(n2):
-                for i3 in xrange(n3):
+        for i1 in range(n1):
+            for i2 in range(n2):
+                for i3 in range(n3):
                     tmp = tmp+g_maps1[0][bin1][i1,i2,i3]*g_maps2[0][bin2][i1,i2,i3]*g_maps3[l//2][bin3][i1,i2,i3]+g_maps1[0][bin1][i1,i2,i3]*g_maps3[0][bin2][i1,i2,i3]*g_maps2[l//2][bin3][i1,i2,i3]+g_maps2[0][bin1][i1,i2,i3]*g_maps1[0][bin2][i1,i2,i3]*g_maps3[l//2][bin3][i1,i2,i3]+g_maps2[0][bin1][i1,i2,i3]*g_maps3[0][bin2][i1,i2,i3]*g_maps1[l//2][bin3][i1,i2,i3]+g_maps3[0][bin1][i1,i2,i3]*g_maps1[0][bin2][i1,i2,i3]*g_maps2[l//2][bin3][i1,i2,i3]+g_maps3[0][bin1][i1,i2,i3]*g_maps2[0][bin2][i1,i2,i3]*g_maps1[l//2][bin3][i1,i2,i3]
         out[index] = tmp/6.
     
@@ -861,9 +861,9 @@ cpdef np.ndarray[np.float64_t,ndim=1] assemble_bshot(double[:,:,:,:,::1] gA_maps
         
         # Sum over maps
         tmp = 0
-        for i1 in xrange(n1):
-            for i2 in xrange(n2):
-                for i3 in xrange(n3):
+        for i1 in range(n1):
+            for i2 in range(n2):
+                for i3 in range(n3):
                     tmp = tmp+(gA_maps[0][bin1][i1,i2,i3]*gB_maps[0][bin2][i1,i2,i3]*gC_maps[l//2][bin3][i1,i2,i3]+gA_maps[0][bin1][i1,i2,i3]*gC_maps[0][bin2][i1,i2,i3]*gB_maps[l//2][bin3][i1,i2,i3]+gB_maps[0][bin1][i1,i2,i3]*gA_maps[0][bin2][i1,i2,i3]*gC_maps[l//2][bin3][i1,i2,i3]+gB_maps[0][bin1][i1,i2,i3]*gC_maps[0][bin2][i1,i2,i3]*gA_maps[l//2][bin3][i1,i2,i3]+gC_maps[0][bin1][i1,i2,i3]*gA_maps[0][bin2][i1,i2,i3]*gB_maps[l//2][bin3][i1,i2,i3]+gC_maps[0][bin1][i1,i2,i3]*gB_maps[0][bin2][i1,i2,i3]*gA_maps[l//2][bin3][i1,i2,i3])
         out[index] = tmp
     
@@ -888,9 +888,9 @@ cpdef np.ndarray[np.float64_t,ndim=1] assemble_b1(double[:,:,:,:,::1] g_maps, do
         
         # Sum over maps
         tmp = 0
-        for i1 in xrange(n1):
-            for i2 in xrange(n2):
-                for i3 in xrange(n3):
+        for i1 in range(n1):
+            for i2 in range(n2):
+                for i3 in range(n3):
                     tmp = tmp+g_maps[0][bin1][i1,i2,i3]*simg_maps[0][bin2][i1,i2,i3]*simg_maps[l//2][bin3][i1,i2,i3]
                     tmp = tmp+simg_maps[0][bin1][i1,i2,i3]*g_maps[0][bin2][i1,i2,i3]*simg_maps[l//2][bin3][i1,i2,i3]
                     tmp = tmp+simg_maps[0][bin1][i1,i2,i3]*simg_maps[0][bin2][i1,i2,i3]*g_maps[l//2][bin3][i1,i2,i3]
