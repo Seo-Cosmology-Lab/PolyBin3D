@@ -69,9 +69,9 @@ class PSpec():
         else:
             if type(mask)!=np.ndarray:
                 mask = np.array(mask)
-            self.mask = np.asarray(mask, dtype=np.float64)
+            self.mask = np.array(mask, dtype=np.float64, copy=True, order='C')  # ensure writable buffer for Cython
             if type(mask_IC)!=type(None):
-                self.mask_IC = np.asarray(mask_IC, dtype=np.float64)
+                self.mask_IC = np.array(mask_IC, dtype=np.float64, copy=True, order='C')  # ensure writable buffer for Cython
             # Check if window is uniform
             if np.std(self.mask)<1e-12:
                 self.const_mask = True
@@ -87,7 +87,7 @@ class PSpec():
         
         # Read-in shot-noise mask
         if type(mask_shot)!=type(None):
-            self.mask_shot = np.asarray(mask_shot, dtype=np.float64)
+            self.mask_shot = np.array(mask_shot, dtype=np.float64, copy=True, order='C') # ensure writable buffer for Cython
         
         # Check S^-1 functions
         if self.applySinv is None:
